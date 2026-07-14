@@ -25,7 +25,10 @@ function Sidebar() {
   };
 
   return (
-    <aside className="top-0 left-0 h-screen w-64 bg-[#f0f0f0] dark:bg-[#241b2f] text-black dark:text-white p-6 pl-14 mr-7">
+    // CAMBIO: se agregó "fixed" (antes top-0/left-0 no hacían nada sin position:fixed,
+    // por eso el sidebar se iba con el scroll) + "left-12" para no chocar con la barra
+    // de iconos + "overflow-y-auto" por si el menú crece más que la pantalla + z-10.
+    <aside className="fixed top-0 left-12 h-screen w-64 bg-[#f0f0f0] dark:bg-[#241b2f] text-black dark:text-white p-6 pl-6 overflow-y-auto z-10">
       <aside className="fixed top-0 left-0 h-screen w-12 bg-white dark:bg-[#171520] flex flex-col items-center pt-6 gap-6">
         <Files size={25} color="grey" />
         <NightMode/>
@@ -66,9 +69,9 @@ function Sidebar() {
               }`}
           >
 
-
+            {/* CAMBIO: #inicio -> #sobreMi para que coincida con el id real del Hero */}
             <a
-              href="#inicio"
+              href="#sobreMi"
               className="flex items-center gap-2 hover:text-blue-400"
             >
               <FaReact size={18} color="cyan" />
@@ -99,6 +102,7 @@ function Sidebar() {
                   : "max-h-0 opacity-0"
                   }`}
               >
+                {/* Estos ya coinciden con los id="trabajos" e id="skills" de Trayectoria.jsx */}
                 <a href="#trabajos" className="hover:text-blue-400">
                   Trabajos
                 </a>
@@ -132,6 +136,7 @@ function Sidebar() {
                   : "max-h-0 opacity-0"
                   }`}
               >
+                {/* Ya coinciden con los id="p1", id="p2", id="p3" de Proyectos.jsx */}
                 <a href="#p1" className="hover:text-blue-400">
                   Proyecto 1
                 </a>

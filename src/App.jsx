@@ -7,19 +7,20 @@ import Navbar from './components/navbar'
 import Sidebar from './components/Sidebar/sidebar'
 import NightMode from './components/nightMode'
 import Hero from './components/hero'
+import Proyectos from './components/proyectos'
+import Trayectoria from './components/trayectoria'
 
 function App() {
-  const [count, setCount] = useState(0)
 
   return (
     <>
-    <div className='flex bg-white dark:bg-[#262335]'>
-      <Sidebar/>
-    <Hero/>
-    </div>
-    
+      <div className='pl-90 mr-20 bg-white dark:bg-[#262335]'>
+        <Sidebar/>
+        <Hero/>
+        <Trayectoria/>
+        <Proyectos/>
+      </div>
     </>
-    
   )
 }
 
